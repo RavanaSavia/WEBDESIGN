@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Site Acessível</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- Menu de controle para navegação e acessibilidade -->
+    <section class="top-control">
+        <section class="nav-shortcuts">
+            <button onclick="goTo('conteudo-principal')" aria-label="Ir para o conteúdo principal">Ir para o conteúdo [1]</button>
+            <button onclick="goTo('menu')" aria-label="Ir para o menu principal">Ir para o menu [2]</button>
+            <button onclick="goTo('search-box')" aria-label="Ir para a busca">Ir para a busca [3]</button>
+            <button onclick="goTo('rodape')" aria-label="Ir para o rodapé">Ir para o rodapé [4]</button>
+        </section>
+
+        <section class="accessibility-tools">
+            <button onclick="toggleContrast()" aria-label="Ativar/desativar alto contraste">Alto Contraste</button>
+            <button onclick="changeFontSize(1)" aria-label="Aumentar fonte">A+</button>
+            <button onclick="changeFontSize(-1)" aria-label="Diminuir fonte">A-</button>
+            <button onclick="resetFontSize()" aria-label="Redefinir tamanho da fonte">A0</button>
+        </section>
+    </section>
+
+    <!-- Cabeçalho -->
+    <header>
+        <h1>Meu Site Acessível</h1>
+
+        <form class="search-form" role="search" aria-label="Formulário de busca">
+            <label for="search-box" class="sr-only">Buscar:</label>
+            <input id="search-box" type="text" placeholder="Buscar..." aria-label="Campo de busca">
+            <button type="submit">Buscar</button>
+        </form>
+    </header>
+
+    <!-- Menu de navegação -->
+    <nav id="menu" aria-label="Menu principal">
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Sobre</a></li>
+            <li><a href="#">Serviços</a></li>
+            <li><a href="#">Contato</a></li>
+        </ul>
+    </nav>
+
+    <!-- Conteúdo principal -->
+    <main id="conteudo-principal">
+
+        <section class="grid-sections">
+            <article class="box"><img src="img1.jpeg" class="float-img"><p>Lorem ipsum dolor sit amet...</p></article>
+            <article class="box"><img src="img2.jpeg" class="float-img"><p>O Clube de Desbravadores é um programa educacional da Igreja Adventista do Sétimo Dia para crianças e adolescentes de 10 a 15 anos, com atividades que combinam desenvolvimento físico, mental, social e espiritual. Eles participam de atividades ao ar livre, como acampamentos, caminhadas e atividades de sobrevivência, além de projetos sociais, como doações e campanhas de ajuda à comunidade.</p></article>
+            <article class="box"><img src="img3.jpeg" class="float-img"><p>Arrascaeta assinou a renovação de contrato com o Flamengo. Há um mês, as partes entraram em acordo, e o novo documento foi assinado somente neste sábado. No domingo, antes do jogo contra o Santos, o uruguaio será homenageado no gramado do Maracanã ao lado da esposa Camila, que está grávida do primeiro filho do camisa 10.</p></article>
+            <article class="box"><img src="img4.jpeg" class="float-img"><p>Lorem ipsum dolor sit amet...</p></article>
+        </section>
+
+        <!-- Barra lateral -->
+        <aside>
+            <h3>Destaques</h3>
+            <ul>
+                <li><a href="#">Notícia 1</a></li>
+                <li><a href="#">Notícia 2</a></li>
+                <li><a href="#">Notícia 3</a></li>
+            </ul>
+        </aside>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer id="rodape">
+        <p>&copy; 2025 - Meu Site Acessível. Todos os direitos reservados.</p>
+
+        <section class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        </section>
+    </footer>
+
+    <!-- VLibras -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+
+</body>
+</html>
